@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c8r1rps2upc5d" path="res://Sprite-0001.png" id="1_opsgg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ntjt"]
-size = Vector2(64, 400)
+size = Vector2(12, 400)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cj1cy"]
 size = Vector2(10, 200)
@@ -21,6 +21,7 @@ texture = ExtResource("1_opsgg")
 flip_v = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TopIcicle" unique_id=687701117]
+position = Vector2(-2, 0)
 shape = SubResource("RectangleShape2D_8ntjt")
 
 [node name="BottomIcicle" type="StaticBody2D" parent="." unique_id=1923464525]
