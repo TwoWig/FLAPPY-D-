@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://densfpkk21ut1"]
+
+[ext_resource type="Script" uid="uid://dwhplp23lgq3k" path="res://player.gd" id="1_s4kv4"]
+[ext_resource type="Texture2D" uid="uid://cp2auiapt6jdc" path="res://santaflappy.png" id="1_uhil5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ntjt"]
+size = Vector2(49, 47)
+
+[node name="Player" type="Node2D" unique_id=695294048]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1471715679]
+motion_mode = 1
+script = ExtResource("1_s4kv4")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=2015400464]
+texture_filter = 1
+position = Vector2(18, 20.000002)
+scale = Vector2(3, 3.0000002)
+texture = ExtResource("1_uhil5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1625400282]
+position = Vector2(18.5, 15.5)
+shape = SubResource("RectangleShape2D_8ntjt")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1967812791]
+offset = Vector2(300, 0)
+limit_top = 0
+limit_bottom = 640
