@@ -10,7 +10,7 @@ size = Vector2(12, 400)
 size = Vector2(10, 200)
 
 [node name="Icicles" type="Node2D" unique_id=767753409]
-position = Vector2(-197, -573)
+position = Vector2(760, -1164)
 script = ExtResource("1_6xuu0")
 
 [node name="TopIcicle" type="StaticBody2D" parent="." unique_id=1181632676]

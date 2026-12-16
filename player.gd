@@ -4,13 +4,13 @@ extends CharacterBody2D
 signal died
 #a signal that we can send to other nodes, or to this node- this lets the main scene know santa has crashed
 
-const SPEED = 250.0
+var SPEED = 250.0
 #how fast santa flies forwards. change me!!
 
-const GRAVITY = 1500.0
+var GRAVITY = 1500.0
 #how strongly santa gets pulled down
 
-const FLAP_STRENGTH = -500.0
+var FLAP_STRENGTH = -500.0
 #negative because UP is negative y in godot (i know, it's weird)
 
 var started = false
@@ -28,6 +28,17 @@ func _physics_process(delta: float) -> void:
 		started = true
 		#we SET the y velocity here instead of adding to it, so all of the jumps seem the same
 
+	if Input.is_action_pressed("faster"):
+		SPEED = SPEED + 10
+	if Input.is_action_pressed("slower"):
+		SPEED = SPEED - 10
+	if Input.is_action_pressed("christmas"):
+		SPEED = SPEED + 500
+	if Input.is_action_pressed("down"):
+		FLAP_STRENGTH = FLAP_STRENGTH + 2
+	if Input.is_action_pressed("up"):
+		FLAP_STRENGTH = FLAP_STRENGTH - 2
+		
 	if not started:
 		return
 

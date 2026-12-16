@@ -49,13 +49,14 @@ position = Vector2(471, 303)
 [node name="UI" type="CanvasLayer" parent="." unique_id=727195208]
 
 [node name="ScoreLabel" type="Label" parent="UI" unique_id=304296747]
-anchors_preset = 10
+anchors_preset = 1
+anchor_left = 1.0
 anchor_right = 1.0
-offset_top = 70.0
-offset_bottom = 137.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 48
-horizontal_alignment = 1
+offset_left = -1.0
+offset_bottom = 67.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 2
 
 [node name="MessageLabel" type="Label" parent="UI" unique_id=97843744]
 anchors_preset = 15
@@ -67,3 +68,9 @@ theme_override_font_sizes/font_size = 32
 text = "Press Space to Jump!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="HighScoreLabel" type="Label" parent="UI" unique_id=1676835930]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1

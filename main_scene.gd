@@ -18,18 +18,17 @@ var can_restart = false #NEW
 @onready var borders = $Borders
 @onready var score_label = $UI/ScoreLabel #NEW
 @onready var message_label = $UI/MessageLabel #NEW
+@onready var highscore_label = $UI/HighScoreLabel
 
 func _ready() -> void: #NEW
 	player.died.connect(_on_player_died)
 	#whenever the player emits "died", run the function at the bottom of this script
-
 func _process(_delta: float) -> void:
 	borders.position.x = player.position.x
 
 	#hide the "press space" message as soon as santa takes off (NEW)
 	if player.started and not game_over:
 		message_label.hide()
-
 	while next_icicle_x < player.position.x + SPAWN_AHEAD:
 		spawn_icicles(next_icicle_x)
 		next_icicle_x += SPACING
@@ -40,7 +39,7 @@ func _process(_delta: float) -> void:
 	#press space to try again once we've crashed (NEW)
 	if can_restart and Input.is_action_just_pressed("jump"):
 		get_tree().reload_current_scene()
-
+	highscore_label.show()
 func spawn_icicles(x: float) -> void:
 	var icicles = icicles_scene.instantiate()
 	icicles.position = Vector2(x, randf_range(GAP_Y_MIN, GAP_Y_MAX))
@@ -51,13 +50,14 @@ func spawn_icicles(x: float) -> void:
 
 func _on_scored() -> void: #NEW
 	score += 1
-	score_label.text = str(score)
+	score_label.text = "Score: " + str(score)
 
 func _on_player_died() -> void: #NEW
 	game_over = true
-	message_label.text = "oh no, the reindeer are not impressed :(\npress space to try again"
+	message_label.text = "Oh No! The reindeer are not impressed D:\npress space to try again"
 	message_label.show()
 	await get_tree().create_timer(0.5).timeout
 	#"await" pauses this function for half a second so you can't instantly restart
 	#by accident while you're still spamming the jump button
 	can_restart = true
+	highscore_label.show()
