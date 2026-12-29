@@ -1,1 +1,1 @@
-Christmas themed flappy bird - Space or click to jump, left and right arrow for speed controls, down and up for jump height controls! Press J for a Christmas suprise!
+Christmas themed flappy bird! My twist on it was that you can use the left and right arrows to change the birds speed, and up and down for the birds jump height! You can also press J for a Christmas suprise!
